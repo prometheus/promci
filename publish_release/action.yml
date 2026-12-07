@@ -74,18 +74,23 @@ runs:
     - uses: prometheus/promci-artifacts/restore@9ca3252d07f230d5f923452b4df5697eba4a5bee # v0.1.1
     - name: Crossbuild tarballs
       if: inputs.skip_github_release != 'true'
-      run: ~/go/bin/promu -c ${{ inputs.promu_config}} crossbuild tarballs
+      env:
+        PROMU_CONFIG: ${{ inputs.promu_config }}
+      run: ~/go/bin/promu -c "${PROMU_CONFIG}" crossbuild tarballs
       shell: bash
     - name: Crossbuild checksum
       if: inputs.skip_github_release != 'true'
-      run: ~/go/bin/promu -c ${{ inputs.promu_config}} checksum .tarballs
+      env:
+        PROMU_CONFIG: ${{ inputs.promu_config }}
+      run: ~/go/bin/promu -c "${PROMU_CONFIG}" checksum .tarballs
       shell: bash
     - name: Crossbuild release
       if: inputs.skip_github_release != 'true'
-      run: ~/go/bin/promu -c ${{ inputs.promu_config}} release .tarballs
-      shell: bash
       env:
         GITHUB_TOKEN: ${{ inputs.github_token }}
+        PROMU_CONFIG: ${{ inputs.promu_config }}
+      run: ~/go/bin/promu -c "${PROMU_CONFIG}" release .tarballs
+      shell: bash
     - uses: prometheus/promci-images/publish_release@ae9365cc76277345b9616767215b106ea72ce738 # v0.2.0
       if: ${{ inputs.docker_hub_organization != '' && inputs.docker_hub_login != '' && inputs.docker_hub_password != '' }}
       with:
