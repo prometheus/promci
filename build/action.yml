@@ -32,8 +32,8 @@ runs:
         THREAD: ${{ inputs.thread }}
         PROMU_OPTS: ${{ inputs.promu_opts }}
       run: |
-        read -r -a promu_opts <<< "${PROMU_OPTS}"
-        ~/go/bin/promu -c "${PROMU_CONFIG}" crossbuild -v --parallelism "${PARALLELISM}" --parallelism-thread "${THREAD}" "${promu_opts[@]}"
+        read -r -a opts <<< "${PROMU_OPTS}"
+        ~/go/bin/promu -c "${PROMU_CONFIG}" crossbuild -v --parallelism "${PARALLELISM}" --parallelism-thread "${THREAD}" "${opts[@]}"
       shell: bash
     - uses: prometheus/promci-artifacts/save@9ca3252d07f230d5f923452b4df5697eba4a5bee # v0.1.1
       with:
